@@ -30,3 +30,32 @@ abund_geo  = mantel(dist.abund, dist.geo, method = "spearman", permutations = 99
 warnings()
 abund_geo
  ````
+# scatter plot
+````
+aa = as.vector(dist.abund)
+gg = as.vector(dist.geo)
+#new data frame with vectorized distance matrices
+mat = data.frame(aa,gg)
+
+#abundance vs geographic distance
+mm = ggplot(mat, aes(y = aa, x = gg/1000)) + 
+  geom_point(size = 3, alpha = 0.5) + 
+  labs(x = "Physical separation (km)", y = "Bray-Curtis Dissimilarity") + 
+  theme( axis.text.x = element_text(face = "bold",colour = "black", size = 12), 
+         axis.text.y = element_text(face = "bold", size = 11, colour = "black"), 
+         axis.title= element_text(face = "bold", size = 14, colour = "black"), 
+         panel.background = element_blank(), 
+         panel.border = element_rect(fill = NA, colour = "black"))
+mm
+### with regresion line
+mm = ggplot(mat, aes(y = aa, x = gg/1000)) + 
+  geom_point(size = 3, alpha = 0.5) +
+  geom_smooth(method = "lm", colour = "black", alpha = 0.2) + 
+  labs(x = "Physical separation (km)", y = "Bray-Curtis Dissimilarity") + 
+  theme( axis.text.x = element_text(face = "bold",colour = "black", size = 12), 
+         axis.text.y = element_text(face = "bold", size = 11, colour = "black"), 
+         axis.title= element_text(face = "bold", size = 14, colour = "black"), 
+         panel.background = element_blank(), 
+         panel.border = element_rect(fill = NA, colour = "black"))
+mm
+````
