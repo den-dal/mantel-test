@@ -7,7 +7,9 @@ library(geosphere)
 setwd("D:/Marine_Iguanas_Project/MARINE_IGUANAS/SECOND PAPER 2025/rbcL")
 list.files()
 
-#### for input file samples in rows, columns: Sample	Marine_iguana_subspecies	Year	Ecoregion	Island	Location	Latitude	Longitude  and then all OTUs
+#### for input file "OTU_lat_long.csv":
+#### samples in rows
+#### columns: Sample	Marine_iguana_subspecies	Year	Ecoregion	Island	Location	Latitude	Longitude and then all OTUs (reads)
 
 df = read.csv("OTU_lat_long.csv", header= TRUE)
 
